@@ -21,7 +21,8 @@
     "@open-cells/localize": "^1.3.0-rc.0",
     "@open-cells/page-controller": "^1.0.7-rc.0",
     "@open-cells/page-mixin": "^1.2.5-rc.0",
-    "lit": "^3.3.3"
+    "lit": "^3.3.3",
+    "motion": "^15.0.3"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "^0.10.0",
