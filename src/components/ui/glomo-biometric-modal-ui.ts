@@ -2,6 +2,7 @@ import { LitElement, css, html } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { t, updateWhenLocaleResourcesChange } from '@open-cells/localize';
 import { registerBiometricSimulator, type BiometricResult } from '../../bridge/native-bridge.js';
+import { animateModalIn } from '../../utils/motion.js';
 import './glomo-button-ui.js';
 
 /**
@@ -107,6 +108,10 @@ export class GlomoBiometricModalUi extends LitElement {
     this.reason = reason;
     this.open = true;
     await this.updateComplete;
+    animateModalIn(
+      this.shadowRoot?.querySelector('.dialog'),
+      this.shadowRoot?.querySelector('.backdrop'),
+    );
     const approveBtn = this.shadowRoot?.querySelector<HTMLElement>('[data-action="approve"]');
     approveBtn?.focus();
 

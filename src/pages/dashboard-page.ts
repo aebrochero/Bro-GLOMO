@@ -1,4 +1,4 @@
-import { LitElement, css, html } from 'lit';
+import { LitElement, css, html, type PropertyValues } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { PageController } from '@open-cells/page-controller';
 import { t, updateWhenLocaleResourcesChange } from '@open-cells/localize';
@@ -14,6 +14,7 @@ import {
   type SessionState,
 } from '../config/channels.js';
 import { COUNTRIES, COUNTRY_LIST, formatMoney, type CountryCode, type CountryConfig } from '../config/countries.js';
+import { animateBalancePulse, animateStagger } from '../utils/motion.js';
 import '../components/ui/glomo-account-card-ui.js';
 import '../components/ui/glomo-button-ui.js';
 
@@ -178,6 +179,13 @@ export class DashboardPage extends LitElement {
 
   async onPageEnter(): Promise<void> {
     await glomoAccountsDm.fetchAccounts(this.country.code);
+  }
+
+  protected updated(changed: PropertyValues): void {
+    if (changed.has('accounts') || changed.has('country')) {
+      animateBalancePulse(this.shadowRoot?.querySelector('[data-testid="total-balance"]'));
+      animateStagger(this.shadowRoot?.querySelectorAll('glomo-account-card-ui'));
+    }
   }
 
   private async handleCountrySwitch(code: CountryCode): Promise<void> {

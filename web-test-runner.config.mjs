@@ -5,6 +5,15 @@ import { playwrightLauncher } from '@web/test-runner-playwright';
 export default {
   files: 'test/unit/**/*.test.ts',
   nodeResolve: true,
+  testRunnerHtml: (testFramework) => `
+    <!doctype html>
+    <html>
+      <body>
+        <script>window.process = { env: { NODE_ENV: 'test' } };</script>
+        <script type="module" src="${testFramework}"></script>
+      </body>
+    </html>
+  `,
   plugins: [
     esbuildPlugin({
       ts: true,

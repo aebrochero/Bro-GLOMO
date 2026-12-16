@@ -1,4 +1,4 @@
-import { LitElement, css, html } from 'lit';
+import { LitElement, css, html, type PropertyValues } from 'lit';
 import { customElement, property, state } from 'lit/decorators.js';
 import { PageController } from '@open-cells/page-controller';
 import { t, updateWhenLocaleResourcesChange } from '@open-cells/localize';
@@ -11,6 +11,7 @@ import {
   type TransactionModel,
 } from '../config/channels.js';
 import { COUNTRIES, formatMoney, type CountryConfig } from '../config/countries.js';
+import { animateStagger } from '../utils/motion.js';
 import '../components/ui/glomo-button-ui.js';
 import '../components/ui/glomo-transaction-item-ui.js';
 
@@ -144,6 +145,12 @@ export class AccountDetailPage extends LitElement {
     const accounts = await glomoAccountsDm.fetchAccounts(this.country.code);
     this.account = accounts.find((a) => a.id === id) ?? null;
     this.transactions = await glomoAccountsDm.fetchTransactions(id, this.country.code);
+  }
+
+  protected updated(changed: PropertyValues): void {
+    if (changed.has('transactions') || changed.has('filter')) {
+      animateStagger(this.shadowRoot?.querySelectorAll('glomo-transaction-item-ui'));
+    }
   }
 
   render() {

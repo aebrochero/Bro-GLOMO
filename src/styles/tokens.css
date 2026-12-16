@@ -85,6 +85,12 @@ body {
   position: relative;
 }
 
+#app-content > [state='inactive'],
+#app-content > [state='cached'],
+#app-content > [hidden] {
+  display: none !important;
+}
+
 @media (max-width: 480px) {
   body {
     background: var(--glomo-bg);
