@@ -1,4 +1,4 @@
-import { LitElement, css, html } from 'lit';
+import { LitElement, css, html, type PropertyValues } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { PageController } from '@open-cells/page-controller';
 import { t, updateWhenLocaleResourcesChange } from '@open-cells/localize';
@@ -13,6 +13,7 @@ import {
   type AccountModel,
 } from '../config/channels.js';
 import { COUNTRIES, formatMoney, type CountryConfig } from '../config/countries.js';
+import { animateEnter } from '../utils/motion.js';
 import '../components/ui/glomo-button-ui.js';
 
 @customElement('transfer-page')
@@ -202,6 +203,12 @@ export class TransferPage extends LitElement {
     const list = await glomoAccountsDm.fetchAccounts(this.country.code);
     if (list.length > 0) {
       this.sourceAccountId = list[0].id;
+    }
+  }
+
+  protected updated(changed: PropertyValues): void {
+    if (changed.has('step')) {
+      animateEnter(this.shadowRoot?.querySelector('.card'));
     }
   }
 

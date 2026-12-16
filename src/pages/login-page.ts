@@ -6,6 +6,7 @@ import { nativeBridge } from '../bridge/native-bridge.js';
 import { glomoAuthDm } from '../components/dm/glomo-auth-dm.js';
 import { notifyToast } from '../config/channels.js';
 import { COUNTRY_LIST, type CountryCode } from '../config/countries.js';
+import { animateEnter } from '../utils/motion.js';
 import '../components/ui/glomo-button-ui.js';
 
 @customElement('login-page')
@@ -168,6 +169,11 @@ export class LoginPage extends PageMixin(LitElement) {
   onPageEnter(): void {
     this.errorMessage = '';
     this.loading = false;
+    animateEnter(this.shadowRoot?.querySelector('.card'));
+  }
+
+  protected firstUpdated(): void {
+    animateEnter(this.shadowRoot?.querySelector('.card'));
   }
 
   private handleCountrySelect(code: CountryCode): void {

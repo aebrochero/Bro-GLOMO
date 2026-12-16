@@ -1,7 +1,8 @@
-import { LitElement, css, html } from 'lit';
+import { LitElement, css, html, type PropertyValues } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { ElementController } from '@open-cells/element-controller';
 import { CH_TOAST, unwrapChannelValue, type ToastMessage } from '../../config/channels.js';
+import { animateToastIn } from '../../utils/motion.js';
 
 /**
  * Global toast notification banner subscribed to CH_TOAST.
@@ -78,6 +79,12 @@ export class GlomoToastUi extends LitElement {
     super.disconnectedCallback();
     window.clearTimeout(this.timer);
     this.elementController.unsubscribe(CH_TOAST);
+  }
+
+  protected updated(changed: PropertyValues): void {
+    if (changed.has('current') && this.current) {
+      animateToastIn(this.shadowRoot?.querySelector('.toast'));
+    }
   }
 
   render() {
