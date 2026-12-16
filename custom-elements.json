@@ -1,0 +1,636 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/components/ui/glomo-account-card-ui.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Presentational account card component.",
+          "name": "GlomoAccountCardUi",
+          "cssParts": [
+            {
+              "description": "Interactive card button",
+              "name": "card"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "account",
+              "type": {
+                "text": "AccountModel | null"
+              },
+              "default": "null",
+              "attribute": "account"
+            },
+            {
+              "kind": "field",
+              "name": "privacyMode",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "privacyMode"
+            },
+            {
+              "kind": "field",
+              "name": "typeLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "typeLabel"
+            },
+            {
+              "kind": "method",
+              "name": "handleSelect",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "account-selected",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Dispatched when the user activates the card ({ detail: { accountId } })"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "account",
+              "type": {
+                "text": "AccountModel | null"
+              },
+              "default": "null",
+              "fieldName": "account"
+            },
+            {
+              "name": "privacyMode",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "privacyMode"
+            },
+            {
+              "name": "typeLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "typeLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "glomo-account-card-ui",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GlomoAccountCardUi",
+          "declaration": {
+            "name": "GlomoAccountCardUi",
+            "module": "src/components/ui/glomo-account-card-ui.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "glomo-account-card-ui",
+          "declaration": {
+            "name": "GlomoAccountCardUi",
+            "module": "src/components/ui/glomo-account-card-ui.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/ui/glomo-biometric-modal-ui.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Accessible Native Bridge biometric simulator dialog.",
+          "name": "GlomoBiometricModalUi",
+          "members": [
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "reason",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "pendingResolve",
+              "type": {
+                "text": "((result: BiometricResult) => void) | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "handleKeyDown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "prompt",
+              "return": {
+                "type": {
+                  "text": "Promise<BiometricResult>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "reason",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "resolve",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "verified",
+                  "type": {
+                    "text": "boolean"
+                  }
+                },
+                {
+                  "name": "method",
+                  "type": {
+                    "text": "BiometricResult['method']"
+                  }
+                }
+              ]
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "glomo-biometric-modal-ui",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GlomoBiometricModalUi",
+          "declaration": {
+            "name": "GlomoBiometricModalUi",
+            "module": "src/components/ui/glomo-biometric-modal-ui.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "glomo-biometric-modal-ui",
+          "declaration": {
+            "name": "GlomoBiometricModalUi",
+            "module": "src/components/ui/glomo-biometric-modal-ui.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/ui/glomo-button-ui.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Accessible banking button component.",
+          "name": "GlomoButtonUi",
+          "cssParts": [
+            {
+              "description": "Native button element",
+              "name": "button"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "'primary' | 'secondary' | 'ghost' | 'danger'"
+              },
+              "default": "'primary'",
+              "attribute": "variant"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled"
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "loading"
+            },
+            {
+              "kind": "field",
+              "name": "fullWidth",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "fullWidth",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "'button' | 'submit'"
+              },
+              "default": "'button'",
+              "attribute": "type"
+            },
+            {
+              "kind": "method",
+              "name": "handleClick",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "MouseEvent"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "'primary' | 'secondary' | 'ghost' | 'danger'"
+              },
+              "default": "'primary'",
+              "fieldName": "variant"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "fullWidth",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "fullWidth"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "'button' | 'submit'"
+              },
+              "default": "'button'",
+              "fieldName": "type"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "glomo-button-ui",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GlomoButtonUi",
+          "declaration": {
+            "name": "GlomoButtonUi",
+            "module": "src/components/ui/glomo-button-ui.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "glomo-button-ui",
+          "declaration": {
+            "name": "GlomoButtonUi",
+            "module": "src/components/ui/glomo-button-ui.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/ui/glomo-inspector-ui.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Collapsible Bro-GLOMO Dev Inspector showing live RxJS channels, ASO requests, and Native Bridge traces.\nAll sensitive fields (tsec, account numbers) remain redacted.",
+          "name": "GlomoInspectorUi",
+          "members": [
+            {
+              "kind": "field",
+              "name": "elementController",
+              "privacy": "private",
+              "default": "new ElementController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "tab",
+              "type": {
+                "text": "'channels' | 'aso' | 'bridge'"
+              },
+              "privacy": "private",
+              "default": "'channels'"
+            },
+            {
+              "kind": "field",
+              "name": "session",
+              "type": {
+                "text": "SessionState | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "country",
+              "type": {
+                "text": "CountryConfig | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "accountsCount",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "asoLogs",
+              "type": {
+                "text": "AsoLogEntry[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "bridgeLogs",
+              "type": {
+                "text": "BridgeLogEntry[]"
+              },
+              "privacy": "private",
+              "default": "[]"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "glomo-inspector-ui",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GlomoInspectorUi",
+          "declaration": {
+            "name": "GlomoInspectorUi",
+            "module": "src/components/ui/glomo-inspector-ui.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "glomo-inspector-ui",
+          "declaration": {
+            "name": "GlomoInspectorUi",
+            "module": "src/components/ui/glomo-inspector-ui.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/ui/glomo-toast-ui.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Global toast notification banner subscribed to CH_TOAST.",
+          "name": "GlomoToastUi",
+          "members": [
+            {
+              "kind": "field",
+              "name": "elementController",
+              "privacy": "private",
+              "default": "new ElementController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "current",
+              "type": {
+                "text": "ToastMessage | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "timer",
+              "type": {
+                "text": "number | undefined"
+              },
+              "privacy": "private"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "glomo-toast-ui",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GlomoToastUi",
+          "declaration": {
+            "name": "GlomoToastUi",
+            "module": "src/components/ui/glomo-toast-ui.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "glomo-toast-ui",
+          "declaration": {
+            "name": "GlomoToastUi",
+            "module": "src/components/ui/glomo-toast-ui.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/ui/glomo-transaction-item-ui.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Presentational transaction row component.",
+          "name": "GlomoTransactionItemUi",
+          "members": [
+            {
+              "kind": "field",
+              "name": "transaction",
+              "type": {
+                "text": "TransactionModel | null"
+              },
+              "default": "null",
+              "attribute": "transaction"
+            },
+            {
+              "kind": "field",
+              "name": "country",
+              "type": {
+                "text": "CountryCode"
+              },
+              "default": "'CO'",
+              "attribute": "country"
+            },
+            {
+              "kind": "field",
+              "name": "privacyMode",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "privacyMode"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "transaction",
+              "type": {
+                "text": "TransactionModel | null"
+              },
+              "default": "null",
+              "fieldName": "transaction"
+            },
+            {
+              "name": "country",
+              "type": {
+                "text": "CountryCode"
+              },
+              "default": "'CO'",
+              "fieldName": "country"
+            },
+            {
+              "name": "privacyMode",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "privacyMode"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "glomo-transaction-item-ui",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "GlomoTransactionItemUi",
+          "declaration": {
+            "name": "GlomoTransactionItemUi",
+            "module": "src/components/ui/glomo-transaction-item-ui.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "glomo-transaction-item-ui",
+          "declaration": {
+            "name": "GlomoTransactionItemUi",
+            "module": "src/components/ui/glomo-transaction-item-ui.ts"
+          }
+        }
+      ]
+    }
+  ]
+}
